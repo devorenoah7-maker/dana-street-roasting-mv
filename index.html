@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<!--
+  Archetype: The Folio
+  Crossbleeds:
+    - Monolith manifesto moment (from Monolith) — "the best coffee humanly possible" full-bleed dark
+    - Dossier menu density (from Dossier) — bean list + drink menu tables
+    - Aesop-style "Ferrari signature" (from Editorial practice / Green & Fresh precedent)
+      — the hand-built San Franciscan roaster profiled as the machine that makes the coffee
+  Wild Inspiration: Nick Chaput's Hollywood → Palo Alto Roasting → Dana Street arc as
+                    the opening narrative thread. Bill & Ted's Excellent Adventure is
+                    referenced by name — no other coffee shop has this origin story.
+  Variable Scorecard: photo=2 content=2 services=1 story=3 energy=1 formal=2
+                      demo=1 price=1 trust=2 ambiance=2 portfolio=1 browse=1
+
+  Palette: Inferred from the brand category + visual DNA: espresso brown + paper cream
+           + copper accent (San Franciscan roaster's copper body). Warm-neutral heritage
+           palette befitting 28-year craft coffee roaster. Real brand signal from their
+           dated site is minimal (Squarespace dark logo, minimalist aesthetic) so this
+           is "brand-plausible freestyle": coffee-family colors a coffee roaster
+           would authentically adopt.
+
+  Fonts: Instrument Serif (headline — editorial-elegant serif, FIRST use) +
+         Manrope (body — crisp modern neutral, FIRST use).
+         Avoids everything in the last 7 builds' headline/body sets.
+
+  Portfolio variance notes:
+    - Archetype: Folio — not in last 3 builds ✓
+    - Palette: espresso brown / copper — new for portfolio ✓
+    - Headline: Instrument Serif — FIRST use ✓
+    - Body: Manrope — FIRST use ✓
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dana Street Roasting Company — Mountain View, since 1997</title>
+  <meta name="description" content="Small-batch coffee roasted daily on Dana Street. The only coffee roaster in downtown Mountain View. Espresso, single-origins, and local delivery Tuesdays and Fridays." />
+  <meta property="og:title" content="Dana Street Roasting Company" />
+  <meta property="og:description" content="Small-batch coffee roaster in downtown Mountain View. Founded 1997 by Nick Chaput. Beans from Ethiopia, Kenya, Costa Rica, Brazil, and more." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='6' fill='%233d2a1a'/><text x='50' y='70' text-anchor='middle' font-family='Georgia,serif' font-size='64' font-weight='400' fill='%23fcf9f0'>D</text></svg>" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              50:  '#faf7f2',
+              100: '#f2ead9',
+              200: '#e1d2b1',
+              300: '#c9b481',
+              400: '#a88a53',
+              500: '#866a3c',
+              600: '#6a522e',
+              700: '#4f3c22',
+              800: '#3d2a1a', // primary dark
+              900: '#2a1c10',
+              950: '#190f07'
+            },
+            copper: {
+              100: '#f5e1d2',
+              300: '#dd9c72',
+              400: '#c97f4f',
+              500: '#b6633a', // accent
+              600: '#994c28',
+              700: '#7a3b1f'
+            },
+            paper: {
+              50:  '#fdfbf6',
+              100: '#fcf9f0', // primary body bg
+              200: '#f5efdf',
+              300: '#e9dec6'
+            }
+          },
+          fontFamily: {
+            display: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans bg-paper-100 text-espresso-900 antialiased">
+
+  <!-- ============================================= -->
+  <!-- FOLIO NAV — hidden behind single icon         -->
+  <!-- ============================================= -->
+  <nav x-data="{ open: false }" class="fixed top-0 left-0 right-0 z-50">
+    <div class="flex items-center justify-between px-6 md:px-10 py-5">
+      <a href="#top" class="text-xs md:text-sm tracking-[0.3em] uppercase text-espresso-800 hover:text-espresso-900 transition font-medium">
+        Dana Street
+      </a>
+      <button @click="open = !open" aria-label="Menu" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-paper-200 transition">
+        <span class="block w-6 h-px bg-espresso-800 relative" :class="open ? 'bg-transparent' : ''">
+          <span class="absolute left-0 w-6 h-px bg-espresso-800 transition-transform" :class="open ? '-top-[1px] rotate-45' : '-top-[7px]'"></span>
+          <span class="absolute left-0 w-6 h-px bg-espresso-800 transition-transform" :class="open ? '-top-[1px] -rotate-45' : 'top-[6px]'"></span>
+        </span>
+      </button>
+    </div>
+    <!-- Full-screen overlay nav (Folio signature) -->
+    <div x-show="open" x-cloak x-transition.opacity.duration.300ms
+         class="fixed inset-0 bg-paper-100 z-40 flex items-center justify-center">
+      <ul class="space-y-6 text-center">
+        <li><a href="#story" @click="open=false" class="font-display text-3xl md:text-5xl text-espresso-900 hover:text-copper-500 italic transition">Our Story</a></li>
+        <li><a href="#roaster" @click="open=false" class="font-display text-3xl md:text-5xl text-espresso-900 hover:text-copper-500 italic transition">The Roaster</a></li>
+        <li><a href="#beans" @click="open=false" class="font-display text-3xl md:text-5xl text-espresso-900 hover:text-copper-500 italic transition">The Beans</a></li>
+        <li><a href="#menu" @click="open=false" class="font-display text-3xl md:text-5xl text-espresso-900 hover:text-copper-500 italic transition">Drinks Menu</a></li>
+        <li><a href="#delivery" @click="open=false" class="font-display text-3xl md:text-5xl text-espresso-900 hover:text-copper-500 italic transition">Delivery</a></li>
+        <li><a href="#visit" @click="open=false" class="font-display text-3xl md:text-5xl text-espresso-900 hover:text-copper-500 italic transition">Visit</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================= -->
+  <!-- HERO — Folio near-empty viewport              -->
+  <!-- ============================================= -->
+  <section id="top" class="min-h-screen flex flex-col items-center justify-center px-6 md:px-10 py-24 relative">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="font-mono text-xs uppercase tracking-[0.3em] text-copper-500 mb-8" data-aos="fade">
+        Since 1997 · 744 W Dana St · Mountain View
+      </div>
+      <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] leading-[0.95] text-espresso-900 mb-10 tracking-tight" data-aos="fade" data-aos-delay="200">
+        Dana Street<br />
+        <em class="italic text-copper-500">Roasting</em> Company.
+      </h1>
+      <p class="font-display italic text-xl md:text-2xl text-espresso-700 max-w-xl mx-auto leading-relaxed mb-12" data-aos="fade" data-aos-delay="400">
+        The only coffee roaster in downtown Mountain View. Small-batch, roasted daily, for twenty-eight years.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-8 text-sm" data-aos="fade" data-aos-delay="600">
+        <a href="#beans" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+          Buy beans
+        </a>
+        <span class="text-espresso-400">·</span>
+        <a href="#menu" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+          See the menu
+        </a>
+        <span class="text-espresso-400">·</span>
+        <a href="tel:+16503909638" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+          (650) 390–9638
+        </a>
+      </div>
+    </div>
+
+    <!-- Thin scroll-hint rule (Folio signature) -->
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+      <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-espresso-600">Scroll</span>
+      <span class="block w-px h-12 bg-espresso-400"></span>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- MANIFESTO — Monolith crossbleed full-bleed     -->
+  <!-- ============================================= -->
+  <section class="bg-espresso-900 text-paper-100 py-32 md:py-48 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10" aria-hidden="true">
+      <svg class="w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 400">
+        <defs>
+          <pattern id="beans" width="50" height="50" patternUnits="userSpaceOnUse">
+            <ellipse cx="25" cy="25" rx="7" ry="10" fill="#b6633a" transform="rotate(30 25 25)"/>
+            <path d="M 25 15 Q 25 25 25 35" stroke="#fcf9f0" stroke-width="1" fill="none" transform="rotate(30 25 25)"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="400" fill="url(#beans)"/>
+      </svg>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 md:px-10 text-center">
+      <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-300 mb-8">The house philosophy</div>
+      <blockquote>
+        <p class="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] mb-10">
+          "To serve the <em class="italic text-copper-300">best coffee</em> humanly possible."
+        </p>
+        <footer class="font-mono text-xs uppercase tracking-[0.25em] text-copper-300/80">
+          — The Dana Street ethos, twenty-eight years running
+        </footer>
+      </blockquote>
+
+      <div class="mt-20 grid sm:grid-cols-3 gap-8 max-w-3xl mx-auto text-left">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-copper-300 mb-2">Small-batch</div>
+          <p class="text-paper-200 text-sm leading-relaxed">Roasted daily in quantities that peak within the week.</p>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-copper-300 mb-2">Community connection</div>
+          <p class="text-paper-200 text-sm leading-relaxed">Long tables built like German beer halls — made to linger.</p>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-copper-300 mb-2">No-frills, quality-first</div>
+          <p class="text-paper-200 text-sm leading-relaxed">Ethically sourced. Transparent. No marketing about it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- STORY — Nick Chaput's arc                      -->
+  <!-- ============================================= -->
+  <section id="story" class="py-24 md:py-40 px-6 md:px-10">
+    <div class="max-w-3xl mx-auto">
+      <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 mb-6" data-aos="fade">Our story</div>
+      <h2 class="font-display text-4xl md:text-6xl lg:text-7xl text-espresso-900 leading-[1.0] mb-14" data-aos="fade">
+        Nick started out <em class="italic text-copper-500">in Hollywood.</em>
+      </h2>
+
+      <div class="space-y-10 text-lg md:text-xl leading-[1.7] text-espresso-800" data-aos="fade">
+        <p>
+          <span class="font-display text-5xl md:text-6xl italic text-copper-500 float-left mr-3 mt-1 leading-none">N</span>ick Chaput grew up in the Bay Area. In 1989 he landed a production-assistant job on <em>Bill &amp; Ted's Excellent Adventure</em>, running coffee to a twenty-five-year-old Keanu Reeves. Assistant director work followed for a few years after that.
+        </p>
+        <p>
+          He came home and found his calling at <span class="font-semibold text-espresso-900">the Palo Alto Roasting Company</span> in the Stanford Shopping Center — a place he describes simply as <em>"one of the best places in the Bay Area to learn about roasting and making coffee. Roasting is part art, part science."</em>
+        </p>
+        <p>
+          In 1997 he opened Dana Street Roasting Company in downtown Mountain View, on the street he named it after. The long tables inside were modeled after German beer halls — made for locals to linger, for commuters to sit a while, for weekend bands to play in the corner, for romances to start over a latte and end with a kid in a highchair decades later.
+        </p>
+        <p class="text-espresso-700 italic font-display text-2xl md:text-3xl pt-4 border-t border-espresso-200">
+          Twenty-eight years. Same corner. Same roaster. Same name.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- THE ROASTER — Aesop-style equipment signature  -->
+  <!-- ============================================= -->
+  <section id="roaster" class="bg-paper-200 py-24 md:py-40">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="grid lg:grid-cols-[1fr,1.2fr] gap-14 md:gap-20 items-center">
+        <!-- Left: SVG stylization of the roaster -->
+        <div class="order-2 lg:order-1" data-aos="fade-right">
+          <div class="aspect-[4/5] bg-gradient-to-br from-espresso-800 to-espresso-900 rounded-sm p-10 relative overflow-hidden">
+            <!-- Abstract roaster illustration -->
+            <svg viewBox="0 0 200 260" class="w-full h-full">
+              <!-- Base/stand -->
+              <rect x="50" y="230" width="100" height="20" fill="#190f07"/>
+              <rect x="60" y="210" width="80" height="20" fill="#2a1c10"/>
+              <!-- Main drum (copper) -->
+              <ellipse cx="100" cy="130" rx="68" ry="50" fill="#b6633a"/>
+              <ellipse cx="100" cy="130" rx="68" ry="50" fill="url(#copperGrad)" opacity="0.6"/>
+              <defs>
+                <radialGradient id="copperGrad" cx="40%" cy="35%">
+                  <stop offset="0%" stop-color="#dd9c72"/>
+                  <stop offset="100%" stop-color="#7a3b1f"/>
+                </radialGradient>
+              </defs>
+              <!-- Drum shading -->
+              <ellipse cx="100" cy="130" rx="68" ry="50" fill="none" stroke="#7a3b1f" stroke-width="1.5"/>
+              <ellipse cx="85" cy="120" rx="20" ry="8" fill="#dd9c72" opacity="0.4"/>
+              <!-- Rivets -->
+              <circle cx="50" cy="110" r="2" fill="#3d2a1a"/>
+              <circle cx="50" cy="150" r="2" fill="#3d2a1a"/>
+              <circle cx="150" cy="110" r="2" fill="#3d2a1a"/>
+              <circle cx="150" cy="150" r="2" fill="#3d2a1a"/>
+              <!-- Front hatch -->
+              <rect x="85" y="120" width="30" height="24" rx="3" fill="#7a3b1f"/>
+              <rect x="87" y="122" width="26" height="20" rx="2" fill="#994c28"/>
+              <circle cx="100" cy="132" r="3" fill="#3d2a1a"/>
+              <!-- Chimney -->
+              <rect x="95" y="50" width="10" height="40" fill="#3d2a1a"/>
+              <rect x="88" y="48" width="24" height="6" fill="#190f07"/>
+              <!-- Hopper on top -->
+              <polygon points="70,80 130,80 120,60 80,60" fill="#2a1c10"/>
+              <!-- Gauge/dial -->
+              <circle cx="130" cy="180" r="8" fill="#f2ead9"/>
+              <circle cx="130" cy="180" r="6" fill="none" stroke="#3d2a1a" stroke-width="0.5"/>
+              <line x1="130" y1="180" x2="133" y2="176" stroke="#b6633a" stroke-width="1.5"/>
+              <!-- Handle -->
+              <rect x="35" y="155" width="12" height="4" rx="2" fill="#2a1c10"/>
+              <rect x="33" y="150" width="4" height="14" rx="2" fill="#2a1c10"/>
+              <!-- "SAN FRANCISCAN" badge -->
+              <rect x="70" y="195" width="60" height="12" rx="1" fill="#f2ead9"/>
+              <text x="100" y="204" text-anchor="middle" font-family="Georgia, serif" font-size="7" font-weight="700" fill="#3d2a1a" letter-spacing="1">SAN FRANCISCAN</text>
+            </svg>
+            <!-- Caption in corner -->
+            <div class="absolute bottom-4 left-4 right-4 text-center">
+              <div class="font-mono text-[9px] uppercase tracking-[0.2em] text-copper-300">Fig. I — The machine in the back</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Copy -->
+        <div class="order-1 lg:order-2" data-aos="fade-left">
+          <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 mb-6">The roaster</div>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-espresso-900 leading-tight mb-8">
+            A hand-built, <em class="italic text-copper-500">U.S.-made</em> San Franciscan.
+          </h2>
+          <p class="text-lg text-espresso-800 leading-relaxed mb-6">
+            The machine in the back is a San Franciscan roaster — hand-built in California, the same unit Nick has run for nearly three decades. Every bag of beans we sell passes through it.
+          </p>
+          <p class="text-lg text-espresso-800 leading-relaxed mb-10">
+            Roasted daily, in small batches, so peaks flavor lands in the week you buy it. No third-party roasters. No co-packers. One machine, one operator, one corner.
+          </p>
+          <dl class="space-y-4 border-t border-espresso-300 pt-8">
+            <div class="flex justify-between items-baseline">
+              <dt class="font-mono text-xs uppercase tracking-[0.2em] text-espresso-700">Machine</dt>
+              <dd class="font-display italic text-espresso-900">San Franciscan</dd>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <dt class="font-mono text-xs uppercase tracking-[0.2em] text-espresso-700">Built in</dt>
+              <dd class="font-display italic text-espresso-900">California, U.S.A.</dd>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <dt class="font-mono text-xs uppercase tracking-[0.2em] text-espresso-700">Operated by</dt>
+              <dd class="font-display italic text-espresso-900">Nick Chaput — since 1997</dd>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <dt class="font-mono text-xs uppercase tracking-[0.2em] text-espresso-700">Batch</dt>
+              <dd class="font-display italic text-espresso-900">Small, daily, in-house</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- BEANS — Dossier menu density                   -->
+  <!-- ============================================= -->
+  <section id="beans" class="py-24 md:py-40 px-6 md:px-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-16" data-aos="fade">
+        <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 mb-6">The beans</div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-espresso-900 leading-tight mb-6">
+          Single-origin lots from <em class="italic text-copper-500">small growers</em>, sourced for fair labor and cup quality.
+        </h2>
+        <p class="text-espresso-700 leading-relaxed max-w-2xl">
+          Beans travel from Brazil, Costa Rica, Colombia, Ethiopia, Kenya, Sumatra, Rwanda, and Peru to 744 W Dana Street. Prices shown are per pound. Availability rotates — call if you're after something specific.
+        </p>
+      </div>
+
+      <!-- Single-origin list -->
+      <div class="mb-14" data-aos="fade">
+        <div class="flex items-baseline justify-between mb-4 pb-4 border-b border-espresso-900">
+          <h3 class="font-display italic text-2xl md:text-3xl text-espresso-900">Single-origin</h3>
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-espresso-600">Per lb</div>
+        </div>
+        <ul class="divide-y divide-espresso-200">
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Ethiopian Yrgacheffe</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Bright, floral, citrus finish</div>
+            </div>
+            <div class="font-mono text-espresso-900">$19.25</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Kenya AA</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Blackcurrant, wine-like acidity</div>
+            </div>
+            <div class="font-mono text-espresso-900">$17.75</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Sumatra Mandheling</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Full-bodied, earthy, low acid</div>
+            </div>
+            <div class="font-mono text-espresso-900">$19.50</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Costa Rica La Minita</div>
+              <div class="text-sm text-espresso-700 mt-0.5">One of the most meticulously processed lots in the world</div>
+            </div>
+            <div class="font-mono text-espresso-900">$18.50</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Colombian Supremo</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Balanced, caramel, chocolate — light or dark roast</div>
+            </div>
+            <div class="font-mono text-espresso-900">$17.75</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Brazil</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Nutty, chocolate, low acid, creamy body</div>
+            </div>
+            <div class="font-mono text-espresso-900">$19.50</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Rwanda</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Bright, red-fruit, clean finish</div>
+            </div>
+            <div class="font-mono text-espresso-900">$16.50</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Guatemala</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Cocoa, soft spice, medium body</div>
+            </div>
+            <div class="font-mono text-espresso-900">$14.75</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Blends -->
+      <div class="mb-14" data-aos="fade">
+        <div class="flex items-baseline justify-between mb-4 pb-4 border-b border-espresso-900">
+          <h3 class="font-display italic text-2xl md:text-3xl text-espresso-900">House blends</h3>
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-espresso-600">Per lb</div>
+        </div>
+        <ul class="divide-y divide-espresso-200">
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">House Blend (Half Dark)</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Our everyday drip, built for the long pot</div>
+            </div>
+            <div class="font-mono text-espresso-900">$17.85</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">Espresso Blend (Medium)</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Pulled on every bar drink we serve</div>
+            </div>
+            <div class="font-mono text-espresso-900">$18.25</div>
+          </li>
+          <li class="flex justify-between items-baseline py-4">
+            <div>
+              <div class="font-display text-xl">House Specialty Chai</div>
+              <div class="text-sm text-espresso-700 mt-0.5">Brewed fresh daily on the premises</div>
+            </div>
+            <div class="font-mono text-espresso-900">$22.00</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Decaf -->
+      <div data-aos="fade">
+        <div class="flex items-baseline justify-between mb-4 pb-4 border-b border-espresso-900">
+          <h3 class="font-display italic text-2xl md:text-3xl text-espresso-900">Swiss Water Decaf</h3>
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-espresso-600">All $19 · per lb</div>
+        </div>
+        <ul class="space-y-1 text-espresso-800">
+          <li class="py-2 border-b border-espresso-200">Decaf House Blend (Half Dark)</li>
+          <li class="py-2 border-b border-espresso-200">Decaf Espresso (Medium)</li>
+          <li class="py-2 border-b border-espresso-200">Decaf Komodo Blend</li>
+          <li class="py-2 border-b border-espresso-200">Decaf Peru (light or dark)</li>
+        </ul>
+        <p class="mt-6 text-sm text-espresso-700 italic">Bean availability rotates. Call (650) 390–9638 or email <a href="mailto:dsrccoffee@gmail.com" class="underline hover:text-copper-500">dsrccoffee@gmail.com</a> to confirm before making a trip.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- DRINK MENU — compact Dossier-style             -->
+  <!-- ============================================= -->
+  <section id="menu" class="bg-espresso-50 py-24 md:py-40 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-16" data-aos="fade">
+        <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 mb-6">Behind the bar</div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-espresso-900 leading-tight mb-6">
+          Drinks. <em class="italic text-copper-500">Espresso, pulled three ways.</em>
+        </h2>
+        <p class="text-espresso-700 leading-relaxed max-w-2xl">
+          Every bar drink is pulled from our house espresso blend. Sizes are small / medium / large, priced accordingly. The kitchen is closed indefinitely — pastries and small bites only.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-x-14 gap-y-10">
+        <!-- Espresso drinks -->
+        <div data-aos="fade">
+          <h3 class="font-display italic text-2xl text-espresso-900 mb-4 pb-3 border-b border-espresso-900">Espresso</h3>
+          <ul class="divide-y divide-espresso-200 text-sm">
+            <li class="flex justify-between py-3"><span>Espresso</span><span class="font-mono text-espresso-700">2.35 / 3.10 / 3.85</span></li>
+            <li class="flex justify-between py-3"><span>Macchiato <em class="text-espresso-600">— dollop of milk foam</em></span><span class="font-mono text-espresso-700">2.60 / 3.35 / 4.10</span></li>
+            <li class="flex justify-between py-3"><span>Americano</span><span class="font-mono text-espresso-700">2.60 / 3.35 / 4.10</span></li>
+            <li class="flex justify-between py-3"><span>Cappuccino</span><span class="font-mono text-espresso-700">3.55 / 4.30 / 5.05</span></li>
+            <li class="flex justify-between py-3"><span>Caffe Latte</span><span class="font-mono text-espresso-700">3.55 / 4.30 / 5.05</span></li>
+            <li class="flex justify-between py-3"><span>Caffe Mocha <em class="text-espresso-600">— w/ whipped cream</em></span><span class="font-mono text-espresso-700">4.05 / 4.80 / 5.55</span></li>
+            <li class="flex justify-between py-3"><span>Kick in the Pants <em class="text-espresso-600">— espresso + drip</em></span><span class="font-mono text-espresso-700">3.50 / 4.25 / 5.00</span></li>
+          </ul>
+        </div>
+
+        <!-- Specialty -->
+        <div data-aos="fade">
+          <h3 class="font-display italic text-2xl text-espresso-900 mb-4 pb-3 border-b border-espresso-900">The specialty list</h3>
+          <ul class="divide-y divide-espresso-200 text-sm">
+            <li class="flex justify-between py-3"><span>Mexican Mocha <em class="text-espresso-600">— Ibarra chocolate</em></span><span class="font-mono text-espresso-700">4.55 / 5.30 / 6.05</span></li>
+            <li class="flex justify-between py-3"><span>Banana Mocha <em class="text-espresso-600">— authentic Monin</em></span><span class="font-mono text-espresso-700">4.55 / 5.30 / 6.05</span></li>
+            <li class="flex justify-between py-3"><span>White Mocha</span><span class="font-mono text-espresso-700">4.55 / 5.30 / 6.05</span></li>
+            <li class="flex justify-between py-3"><span>Mint Mocha <em class="text-espresso-600">— frosted or peppermint</em></span><span class="font-mono text-espresso-700">4.55 / 5.30 / 6.05</span></li>
+            <li class="flex justify-between py-3"><span>Caffe Borgia <em class="text-espresso-600">— chocolate, orange, nutmeg</em></span><span class="font-mono text-espresso-700">4.15 / 4.90 / 5.65</span></li>
+            <li class="flex justify-between py-3"><span>Caffe Valencia <em class="text-espresso-600">— cappuccino + orange, nutmeg</em></span><span class="font-mono text-espresso-700">3.85 / 4.60 / 5.35</span></li>
+            <li class="flex justify-between py-3"><span>Thai Coffee <em class="text-espresso-600">— w/ sweetened condensed milk</em></span><span class="font-mono text-espresso-700">4.35 / 5.00</span></li>
+            <li class="flex justify-between py-3"><span>Chai <em class="text-espresso-600">— fresh brewed on premises</em></span><span class="font-mono text-espresso-700">3.35 / 4.10 / 4.85</span></li>
+          </ul>
+        </div>
+
+        <!-- House coffee -->
+        <div data-aos="fade">
+          <h3 class="font-display italic text-2xl text-espresso-900 mb-4 pb-3 border-b border-espresso-900">House drip</h3>
+          <ul class="divide-y divide-espresso-200 text-sm">
+            <li class="flex justify-between py-3"><span>Drip <em class="text-espresso-600">— 3 selections daily</em></span><span class="font-mono text-espresso-700">2.50 / 3.00 / 3.50</span></li>
+            <li class="flex justify-between py-3"><span>Cafe Au Lait <em class="text-espresso-600">— drip + steamed milk</em></span><span class="font-mono text-espresso-700">3.00 / 3.75 / 4.50</span></li>
+            <li class="flex justify-between py-3"><span>Flavored Coffee <em class="text-espresso-600">— any Monin syrup</em></span><span class="font-mono text-espresso-700">3.00 / 3.50 / 3.75</span></li>
+            <li class="flex justify-between py-3"><span>In-House Refill</span><span class="font-mono text-espresso-700">1.25 / 1.75</span></li>
+          </ul>
+        </div>
+
+        <!-- Not-coffee -->
+        <div data-aos="fade">
+          <h3 class="font-display italic text-2xl text-espresso-900 mb-4 pb-3 border-b border-espresso-900">The rest</h3>
+          <ul class="divide-y divide-espresso-200 text-sm">
+            <li class="flex justify-between py-3"><span>Hot Tea <em class="text-espresso-600">— black, green, herbal</em></span><span class="font-mono text-espresso-700">2.00</span></li>
+            <li class="flex justify-between py-3"><span>Hot Chocolate <em class="text-espresso-600">— Ghirardelli</em></span><span class="font-mono text-espresso-700">2.00 / 2.50 / 3.25</span></li>
+            <li class="flex justify-between py-3"><span>Iced Coffee or Tea</span><span class="font-mono text-espresso-700">3.00</span></li>
+            <li class="flex justify-between py-3"><span>Iced Latte or Cappuccino</span><span class="font-mono text-espresso-700">3.55 / 4.30</span></li>
+            <li class="flex justify-between py-3"><span>Iced Mocha</span><span class="font-mono text-espresso-700">4.05 / 4.80</span></li>
+            <li class="flex justify-between py-3"><span>Ice Blended Latte or Mocha</span><span class="font-mono text-espresso-700">5.00</span></li>
+            <li class="flex justify-between py-3"><span>Italian Soda <em class="text-espresso-600">— sparkling + syrup</em></span><span class="font-mono text-espresso-700">3.00</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- DELIVERY                                       -->
+  <!-- ============================================= -->
+  <section id="delivery" class="py-24 md:py-40 px-6 md:px-10">
+    <div class="max-w-3xl mx-auto">
+      <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 mb-6" data-aos="fade">Bean delivery</div>
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-espresso-900 leading-tight mb-10" data-aos="fade">
+        Fresh beans to your door, <em class="italic text-copper-500">Tuesdays &amp; Fridays.</em>
+      </h2>
+      <div class="space-y-6 text-lg text-espresso-800 leading-relaxed" data-aos="fade">
+        <p>Bean sales have grown every year since the pandemic. We pack and deliver locally twice a week, so the beans you brew Wednesday morning were roasting in the drum on Tuesday afternoon.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 mt-14">
+        <div class="border-t border-espresso-300 pt-6" data-aos="fade">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-copper-500 mb-2">Delivery days</div>
+          <div class="font-display text-2xl text-espresso-900">Tuesday &amp; Friday</div>
+        </div>
+        <div class="border-t border-espresso-300 pt-6" data-aos="fade" data-aos-delay="100">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-copper-500 mb-2">Minimum</div>
+          <div class="font-display text-2xl text-espresso-900">2 lb · $5 fee</div>
+        </div>
+        <div class="border-t border-espresso-300 pt-6" data-aos="fade" data-aos-delay="200">
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-copper-500 mb-2">5 lb or more</div>
+          <div class="font-display text-2xl text-espresso-900">10% off, free delivery</div>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-10 border-t border-espresso-300 flex flex-wrap items-center justify-between gap-6" data-aos="fade">
+        <p class="text-espresso-700">Contactless. Local only. Email or call to order.</p>
+        <div class="flex gap-4">
+          <a href="mailto:dsrccoffee@gmail.com" class="inline-flex items-center gap-2 text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            dsrccoffee@gmail.com
+          </a>
+          <a href="tel:+16503909638" class="inline-flex items-center gap-2 text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            (650) 390–9638
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- REVIEWS                                        -->
+  <!-- ============================================= -->
+  <section class="bg-paper-200 py-24 md:py-40 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-14">
+        <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 mb-6">What they say</div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-espresso-900 leading-tight">
+          <em class="italic text-copper-500">Six hundred and thirty-one</em> Yelp reviews. Here are a few.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <blockquote data-aos="fade" class="pl-6 border-l-2 border-copper-500">
+          <p class="font-display italic text-xl md:text-2xl text-espresso-800 leading-snug mb-4">
+            "Exceptional quality of the coffee beans, freshly roasted on-site. Every sip delivers a rich aroma and a delightful taste."
+          </p>
+          <footer class="font-mono text-[11px] uppercase tracking-widest text-espresso-600">— Yelp customer</footer>
+        </blockquote>
+        <blockquote data-aos="fade" data-aos-delay="100" class="pl-6 border-l-2 border-copper-500">
+          <p class="font-display italic text-xl md:text-2xl text-espresso-800 leading-snug mb-4">
+            "Gourmet quality comparable to top-tier roasters in the Bay Area. Friendly and attentive staff."
+          </p>
+          <footer class="font-mono text-[11px] uppercase tracking-widest text-espresso-600">— Yelp customer</footer>
+        </blockquote>
+        <blockquote data-aos="fade" class="pl-6 border-l-2 border-copper-500">
+          <p class="font-display italic text-xl md:text-2xl text-espresso-800 leading-snug mb-4">
+            "The long communal tables make it a neighborhood gathering place — not just a coffee shop."
+          </p>
+          <footer class="font-mono text-[11px] uppercase tracking-widest text-espresso-600">— Yelp customer</footer>
+        </blockquote>
+        <blockquote data-aos="fade" data-aos-delay="100" class="pl-6 border-l-2 border-copper-500">
+          <p class="font-display italic text-xl md:text-2xl text-espresso-800 leading-snug mb-4">
+            "The only coffee roaster in downtown Mountain View, and it shows in every cup."
+          </p>
+          <footer class="font-mono text-[11px] uppercase tracking-widest text-espresso-600">— Yelp customer</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- VISIT                                          -->
+  <!-- ============================================= -->
+  <section id="visit" class="py-24 md:py-40 px-6 md:px-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-14" data-aos="fade">
+        <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 mb-6">Visit</div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-espresso-900 leading-tight">
+          744 W Dana Street, <em class="italic text-copper-500">in the middle of downtown.</em>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-[1fr,1.2fr] gap-10">
+        <div>
+          <div class="border-t border-espresso-300 pt-6 mb-8">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-copper-500 mb-3">Hours</div>
+            <div class="font-display text-xl text-espresso-900 mb-1">Monday – Sunday</div>
+            <div class="font-mono text-espresso-700">8:00 AM – 2:00 PM</div>
+            <p class="text-xs text-espresso-600 italic mt-4">Kitchen closed indefinitely — pastries and bean sales continue as normal.</p>
+          </div>
+          <div class="border-t border-espresso-300 pt-6 mb-8">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-copper-500 mb-3">Address</div>
+            <a href="https://maps.google.com/?q=744+W+Dana+St+Mountain+View+CA+94041" target="_blank" rel="noopener" class="font-display text-xl text-espresso-900 hover:text-copper-500 transition">
+              744 W Dana Street<br />Mountain View, CA 94041
+            </a>
+          </div>
+          <div class="border-t border-espresso-300 pt-6">
+            <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-copper-500 mb-3">Reach us</div>
+            <a href="tel:+16503909638" class="block font-display text-xl text-espresso-900 hover:text-copper-500 transition">(650) 390–9638</a>
+            <a href="mailto:dsrccoffee@gmail.com" class="block font-display text-xl text-espresso-900 hover:text-copper-500 transition mt-1">dsrccoffee@gmail.com</a>
+          </div>
+        </div>
+        <div class="rounded-sm overflow-hidden shadow-sm min-h-[420px] border border-espresso-300">
+          <iframe
+            title="Dana Street Roasting Company location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3174.5!2d-122.0802!3d37.3957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNzQ0IFcgRGFuYSBTdCwgTW91bnRhaW4gVmlldywgQ0EgOTQwNDE!5e0!3m2!1sen!2sus!4v1713660600000"
+            width="100%" height="100%" style="border:0; min-height: 420px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- CONTACT — minimal Folio form                   -->
+  <!-- ============================================= -->
+  <section class="bg-espresso-900 text-paper-100 py-24 md:py-32 px-6 md:px-10">
+    <div class="max-w-xl mx-auto">
+      <div class="text-center mb-12">
+        <div class="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-300 mb-6">Send a note</div>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl leading-tight">
+          Questions about beans, delivery, or <em class="italic text-copper-300">28-year regulars?</em>
+        </h2>
+      </div>
+      <form action="https://formsubmit.co/dsrccoffee@gmail.com" method="POST" class="space-y-5">
+        <input type="hidden" name="_subject" value="Message from danastreetroasting.com" />
+        <input type="hidden" name="_captcha" value="true" />
+        <input type="hidden" name="_template" value="box" />
+        <div>
+          <label for="name" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-copper-300 mb-2">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name" class="w-full bg-transparent border-b border-espresso-600 focus:border-copper-300 py-3 focus:outline-none transition font-display text-xl placeholder-espresso-500" />
+        </div>
+        <div>
+          <label for="email" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-copper-300 mb-2">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" class="w-full bg-transparent border-b border-espresso-600 focus:border-copper-300 py-3 focus:outline-none transition font-display text-xl placeholder-espresso-500" />
+        </div>
+        <div>
+          <label for="message" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-copper-300 mb-2">Message</label>
+          <textarea id="message" name="message" rows="4" required placeholder="How can we help?" class="w-full bg-transparent border-b border-espresso-600 focus:border-copper-300 py-3 focus:outline-none transition font-display text-xl placeholder-espresso-500 resize-none"></textarea>
+        </div>
+        <button type="submit" class="inline-flex items-center gap-2 text-paper-100 border-b border-paper-100 hover:border-copper-300 hover:text-copper-300 pb-0.5 font-medium transition">
+          Send message
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FOOTER — minimal                               -->
+  <!-- ============================================= -->
+  <footer class="py-14 px-6 md:px-10 bg-paper-100">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+        <div class="font-display italic text-lg text-espresso-900">Dana Street Roasting Company</div>
+        <div class="font-mono text-xs text-espresso-700">744 W Dana St · Mountain View · (650) 390–9638</div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-espresso-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-espresso-700">
+        <div class="font-mono">© 2026 Dana Street Roasting Co.</div>
+        <div class="font-mono italic">Roasted in Mountain View since 1997.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
