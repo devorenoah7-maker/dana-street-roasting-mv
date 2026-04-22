@@ -28,6 +28,12 @@
     - Palette: espresso brown / copper — new for portfolio ✓
     - Headline: Instrument Serif — FIRST use ✓
     - Body: Manrope — FIRST use ✓
+
+  QA revision (Apr 22): Replaced roaster SVG illustration with a Stitch-rendered
+  editorial photograph of the San Franciscan SF-25 — modeled on the real
+  manufacturer reference (sanfranroaster.com) plus warm golden-hour shop
+  atmosphere. Also tightened hero scroll indicator position + visibility so
+  it no longer overlaps the CTA row on shorter viewports.
 -->
 <html lang="en">
 <head>
@@ -103,7 +109,10 @@
   <!-- ============================================= -->
   <!-- FOLIO NAV — hidden behind single icon         -->
   <!-- ============================================= -->
-  <nav x-data="{ open: false }" class="fixed top-0 left-0 right-0 z-50">
+  <nav x-data="{ open: false, scrolled: false }"
+       x-init="window.addEventListener('scroll', () => scrolled = window.scrollY > 60)"
+       class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
+       :class="scrolled ? 'bg-paper-100/85 backdrop-blur-md border-b border-espresso-900/5' : ''">
     <div class="flex items-center justify-between px-6 md:px-10 py-5">
       <a href="#top" class="text-xs md:text-sm tracking-[0.3em] uppercase text-espresso-800 hover:text-espresso-900 transition font-medium">
         Dana Street
@@ -132,37 +141,41 @@
   <!-- ============================================= -->
   <!-- HERO — Folio near-empty viewport              -->
   <!-- ============================================= -->
-  <section id="top" class="min-h-screen flex flex-col items-center justify-center px-6 md:px-10 py-24 relative">
-    <div class="text-center max-w-4xl mx-auto">
-      <div class="font-mono text-xs uppercase tracking-[0.3em] text-copper-500 mb-8" data-aos="fade">
-        Since 1997 · 744 W Dana St · Mountain View
-      </div>
-      <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] leading-[0.95] text-espresso-900 mb-10 tracking-tight" data-aos="fade" data-aos-delay="200">
-        Dana Street<br />
-        <em class="italic text-copper-500">Roasting</em> Company.
-      </h1>
-      <p class="font-display italic text-xl md:text-2xl text-espresso-700 max-w-xl mx-auto leading-relaxed mb-12" data-aos="fade" data-aos-delay="400">
-        The only coffee roaster in downtown Mountain View. Small-batch, roasted daily, for twenty-eight years.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-8 text-sm" data-aos="fade" data-aos-delay="600">
-        <a href="#beans" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
-          Buy beans
-        </a>
-        <span class="text-espresso-400">·</span>
-        <a href="#menu" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
-          See the menu
-        </a>
-        <span class="text-espresso-400">·</span>
-        <a href="tel:+16503909638" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
-          (650) 390–9638
-        </a>
+  <section id="top" class="min-h-screen flex flex-col px-6 md:px-10 pt-24">
+    <!-- Content lives in its own flex cell — centered in remaining space -->
+    <div class="flex-1 flex items-center justify-center">
+      <div class="text-center max-w-4xl mx-auto py-10">
+        <div class="font-mono text-xs uppercase tracking-[0.3em] text-copper-500 mb-8" data-aos="fade">
+          Since 1997 · 744 W Dana St · Mountain View
+        </div>
+        <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] leading-[0.95] text-espresso-900 mb-10 tracking-tight" data-aos="fade" data-aos-delay="200">
+          Dana Street<br />
+          <em class="italic text-copper-500">Roasting</em> Company.
+        </h1>
+        <p class="font-display italic text-xl md:text-2xl text-espresso-700 max-w-xl mx-auto leading-relaxed mb-12" data-aos="fade" data-aos-delay="400">
+          The only coffee roaster in downtown Mountain View. Small-batch, roasted daily, for twenty-eight years.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-8 text-sm" data-aos="fade" data-aos-delay="600">
+          <a href="#beans" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+            Buy beans
+          </a>
+          <span class="text-espresso-400">·</span>
+          <a href="#menu" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+            See the menu
+          </a>
+          <span class="text-espresso-400">·</span>
+          <a href="tel:+16503909638" class="text-espresso-900 border-b border-espresso-900 pb-0.5 hover:text-copper-500 hover:border-copper-500 transition font-medium">
+            (650) 390–9638
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- Thin scroll-hint rule (Folio signature) -->
-    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+    <!-- Thin scroll-hint rule (Folio signature) — sits in its own flex cell,
+         cannot overlap the CTAs. Hidden on very short viewports. -->
+    <div class="shrink-0 hidden sm:flex flex-col items-center gap-3 pb-10 [@media(max-height:640px)]:hidden">
       <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-espresso-600">Scroll</span>
-      <span class="block w-px h-12 bg-espresso-400"></span>
+      <span class="block w-px h-10 bg-espresso-400"></span>
     </div>
   </section>
 
@@ -242,56 +255,21 @@
   <section id="roaster" class="bg-paper-200 py-24 md:py-40">
     <div class="max-w-6xl mx-auto px-6 md:px-10">
       <div class="grid lg:grid-cols-[1fr,1.2fr] gap-14 md:gap-20 items-center">
-        <!-- Left: SVG stylization of the roaster -->
+        <!-- Left: Editorial photograph of the San Franciscan roaster -->
         <div class="order-2 lg:order-1" data-aos="fade-right">
-          <div class="aspect-[4/5] bg-gradient-to-br from-espresso-800 to-espresso-900 rounded-sm p-10 relative overflow-hidden">
-            <!-- Abstract roaster illustration -->
-            <svg viewBox="0 0 200 260" class="w-full h-full">
-              <!-- Base/stand -->
-              <rect x="50" y="230" width="100" height="20" fill="#190f07"/>
-              <rect x="60" y="210" width="80" height="20" fill="#2a1c10"/>
-              <!-- Main drum (copper) -->
-              <ellipse cx="100" cy="130" rx="68" ry="50" fill="#b6633a"/>
-              <ellipse cx="100" cy="130" rx="68" ry="50" fill="url(#copperGrad)" opacity="0.6"/>
-              <defs>
-                <radialGradient id="copperGrad" cx="40%" cy="35%">
-                  <stop offset="0%" stop-color="#dd9c72"/>
-                  <stop offset="100%" stop-color="#7a3b1f"/>
-                </radialGradient>
-              </defs>
-              <!-- Drum shading -->
-              <ellipse cx="100" cy="130" rx="68" ry="50" fill="none" stroke="#7a3b1f" stroke-width="1.5"/>
-              <ellipse cx="85" cy="120" rx="20" ry="8" fill="#dd9c72" opacity="0.4"/>
-              <!-- Rivets -->
-              <circle cx="50" cy="110" r="2" fill="#3d2a1a"/>
-              <circle cx="50" cy="150" r="2" fill="#3d2a1a"/>
-              <circle cx="150" cy="110" r="2" fill="#3d2a1a"/>
-              <circle cx="150" cy="150" r="2" fill="#3d2a1a"/>
-              <!-- Front hatch -->
-              <rect x="85" y="120" width="30" height="24" rx="3" fill="#7a3b1f"/>
-              <rect x="87" y="122" width="26" height="20" rx="2" fill="#994c28"/>
-              <circle cx="100" cy="132" r="3" fill="#3d2a1a"/>
-              <!-- Chimney -->
-              <rect x="95" y="50" width="10" height="40" fill="#3d2a1a"/>
-              <rect x="88" y="48" width="24" height="6" fill="#190f07"/>
-              <!-- Hopper on top -->
-              <polygon points="70,80 130,80 120,60 80,60" fill="#2a1c10"/>
-              <!-- Gauge/dial -->
-              <circle cx="130" cy="180" r="8" fill="#f2ead9"/>
-              <circle cx="130" cy="180" r="6" fill="none" stroke="#3d2a1a" stroke-width="0.5"/>
-              <line x1="130" y1="180" x2="133" y2="176" stroke="#b6633a" stroke-width="1.5"/>
-              <!-- Handle -->
-              <rect x="35" y="155" width="12" height="4" rx="2" fill="#2a1c10"/>
-              <rect x="33" y="150" width="4" height="14" rx="2" fill="#2a1c10"/>
-              <!-- "SAN FRANCISCAN" badge -->
-              <rect x="70" y="195" width="60" height="12" rx="1" fill="#f2ead9"/>
-              <text x="100" y="204" text-anchor="middle" font-family="Georgia, serif" font-size="7" font-weight="700" fill="#3d2a1a" letter-spacing="1">SAN FRANCISCAN</text>
-            </svg>
-            <!-- Caption in corner -->
-            <div class="absolute bottom-4 left-4 right-4 text-center">
-              <div class="font-mono text-[9px] uppercase tracking-[0.2em] text-copper-300">Fig. I — The machine in the back</div>
+          <figure>
+            <div class="aspect-[4/5] rounded-sm relative overflow-hidden bg-espresso-900 shadow-xl shadow-espresso-900/15">
+              <img
+                src="images/roaster.jpg"
+                alt="The San Franciscan SF-25 drum roaster at Dana Street — hand-built in Carson City, Nevada, and running daily since 1997"
+                loading="lazy"
+                width="928" height="1152"
+                class="w-full h-full object-cover" />
             </div>
-          </div>
+            <figcaption class="mt-4 font-mono text-[10px] uppercase tracking-[0.3em] text-copper-500 text-center">
+              Fig. I — The machine in the back
+            </figcaption>
+          </figure>
         </div>
 
         <!-- Right: Copy -->
